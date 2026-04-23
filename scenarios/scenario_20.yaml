@@ -1,0 +1,50 @@
+# ================================================================
+# KỊCH BẢN 1: 20 XE — MẬT ĐỘ THẤP (Cao tốc thông thoáng)
+# ================================================================
+scenario:
+  name: "scenario_20"
+  description: "20 xe, 2 lan doi chieu, mat do thap"
+  num_vehicles: 20
+  sim_time: 200
+
+road:
+  length: 2000
+  num_lanes: 2
+  lane_y_AtoB: -1.6
+  lane_y_BtoA:  1.6
+  road_speed_limit: 33.33   # m/s = 120 km/h
+
+vehicle:
+  distribution:
+    sedan:   8    # 40%
+    suv:     6    # 30%
+    pickup:  4    # 20%
+    minivan: 2    # 10%
+
+  speed:
+    sedan:   { min: 25.0, max: 33.33 }   # 90-120 km/h
+    suv:     { min: 25.0, max: 33.33 }
+    pickup:  { min: 20.0, max: 27.78 }   # 72-100 km/h
+    minivan: { min: 20.0, max: 27.78 }
+
+  accel:
+    sedan:   { min: 2.0, max: 2.6 }
+    suv:     { min: 1.8, max: 2.4 }
+    pickup:  { min: 1.6, max: 2.0 }
+    minivan: { min: 1.8, max: 2.2 }
+
+  decel:
+    sedan:   { min: 3.5, max: 4.5 }
+    suv:     { min: 3.2, max: 4.2 }
+    pickup:  { min: 3.0, max: 4.0 }
+    minivan: { min: 3.0, max: 4.0 }
+
+vanet:
+  wifi_standard: "80211p"
+  data_rate: "OfdmRate6MbpsBW10MHz"
+  tx_range: 300
+  packet_size: 400
+  beacon_interval: 0.1
+  dos_data_rate: "7Mbps"
+  loss_model: "range"
+  port: 9

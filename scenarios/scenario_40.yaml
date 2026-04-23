@@ -1,0 +1,50 @@
+# ================================================================
+# KỊCH BẢN 3: 40 XE — MẬT ĐỘ CAO (Giờ cao điểm, ùn tắc)
+# ================================================================
+scenario:
+  name: "scenario_40"
+  description: "40 xe, 2 lan doi chieu, mat do cao"
+  num_vehicles: 40
+  sim_time: 200
+
+road:
+  length: 2000
+  num_lanes: 2
+  lane_y_AtoB: -1.6
+  lane_y_BtoA:  1.6
+  road_speed_limit: 33.33
+
+vehicle:
+  distribution:
+    sedan:   16   # 40%
+    suv:     12   # 30%
+    pickup:  8    # 20%
+    minivan: 4    # 10%
+
+  speed:
+    sedan:   { min: 15.0, max: 25.00 }   # 54-90 km/h
+    suv:     { min: 15.0, max: 25.00 }
+    pickup:  { min: 13.0, max: 22.00 }   # 47-79 km/h
+    minivan: { min: 13.0, max: 22.00 }
+
+  accel:
+    sedan:   { min: 1.8, max: 2.4 }
+    suv:     { min: 1.6, max: 2.2 }
+    pickup:  { min: 1.4, max: 1.8 }
+    minivan: { min: 1.6, max: 2.0 }
+
+  decel:
+    sedan:   { min: 4.0, max: 5.0 }
+    suv:     { min: 3.8, max: 4.8 }
+    pickup:  { min: 3.5, max: 4.5 }
+    minivan: { min: 3.5, max: 4.5 }
+
+vanet:
+  wifi_standard: "80211p"
+  data_rate: "OfdmRate6MbpsBW10MHz"
+  tx_range: 300
+  packet_size: 400
+  beacon_interval: 0.1
+  dos_data_rate: "7Mbps"
+  loss_model: "range"
+  port: 9

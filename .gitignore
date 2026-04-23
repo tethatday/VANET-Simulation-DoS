@@ -1,0 +1,15 @@
+# NS-3 & SUMO junk
+*.xml
+*.tcl
+*.pcap
+*.tr
+build/
+core-module.h
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
